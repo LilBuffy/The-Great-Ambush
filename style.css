@@ -1,0 +1,248 @@
+:root {
+  --yellow: #fff1b8;
+  --yellow-deep: #ffe48a;
+  --ink: #3b2f1e;
+  --pink: #ff8fab;
+  --blue: #7cc4f5;
+  --orange: #ffa94d;
+  --purple: #b79cf2;
+  --green: #86d9a5;
+  --red: #ff7a7a;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--yellow);
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+main {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.intro {
+  gap: clamp(28px, 6vh, 48px);
+  opacity: 0;
+  animation: fade-in 300ms ease-out forwards;
+  transition: opacity 250ms ease-out;
+}
+
+.intro.is-leaving {
+  opacity: 0;
+  animation: none;
+  pointer-events: none;
+}
+
+.intro-text {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 6vw, 3.25rem);
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  max-width: 18ch;
+}
+
+.enter-btn {
+  min-width: 168px;
+  min-height: 56px;
+  padding: 14px 40px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--yellow);
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 6px 0 rgba(59, 47, 30, 0.25), 0 10px 20px rgba(59, 47, 30, 0.18);
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.enter-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 rgba(59, 47, 30, 0.25), 0 14px 24px rgba(59, 47, 30, 0.2);
+}
+
+.enter-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 rgba(59, 47, 30, 0.25), 0 4px 8px rgba(59, 47, 30, 0.15);
+}
+
+.enter-btn:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.enter-btn:disabled {
+  cursor: default;
+}
+
+.birthday {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: var(--yellow);
+}
+
+.birthday.is-visible {
+  visibility: visible;
+  animation: fade-in 500ms ease-out forwards;
+}
+
+.balloons {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -30vh;
+  width: var(--size);
+  height: calc(var(--size) * 1.22);
+  border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%;
+  background: var(--color);
+  box-shadow: inset -8px -10px 0 rgba(0, 0, 0, 0.07), 0 6px 12px rgba(59, 47, 30, 0.1);
+  opacity: 0.92;
+  animation:
+    balloon-rise var(--rise) linear var(--delay) infinite,
+    balloon-sway var(--sway) ease-in-out var(--delay) infinite alternate;
+  will-change: transform;
+}
+
+.balloon::before {
+  content: "";
+  position: absolute;
+  top: 18%;
+  left: 20%;
+  width: 18%;
+  height: 24%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transform: rotate(25deg);
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  top: 99%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  margin-left: -5px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 8px solid var(--color);
+  filter: brightness(0.92);
+}
+
+.balloon i {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  width: 2px;
+  height: calc(var(--size) * 1.1);
+  margin-left: -1px;
+  background: rgba(59, 47, 30, 0.35);
+  transform-origin: top center;
+  animation: string-swing 3.4s ease-in-out infinite alternate;
+}
+
+.birthday-text {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  max-width: 100%;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: clamp(2.75rem, 11vw, 8rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-shadow: 0 3px 0 rgba(255, 255, 255, 0.7);
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+}
+
+.birthday.is-visible .birthday-text {
+  animation: message-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) 120ms forwards;
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes message-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes balloon-rise {
+  from { translate: 0 0; }
+  to { translate: 0 -150vh; }
+}
+
+@keyframes balloon-sway {
+  from { transform: translateX(-14px) rotate(-3deg); }
+  to { transform: translateX(14px) rotate(3deg); }
+}
+
+@keyframes string-swing {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
+
+@media (max-width: 600px) {
+  .screen { padding: 20px; }
+  .enter-btn { min-height: 60px; min-width: 190px; }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .intro { gap: 20px; }
+  .intro-text { font-size: clamp(1.4rem, 5vw, 2rem); max-width: none; }
+  .birthday-text { font-size: clamp(2.25rem, 9vw, 4.5rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { animation-duration: 1ms; transition-duration: 1ms; }
+  .birthday.is-visible { animation-duration: 1ms; }
+  .birthday.is-visible .birthday-text { animation-duration: 1ms; animation-delay: 0ms; }
+  .balloon { animation: none; bottom: auto; top: var(--static-top); }
+  .balloon i { animation: none; }
+  .enter-btn { transition: none; }
+}
